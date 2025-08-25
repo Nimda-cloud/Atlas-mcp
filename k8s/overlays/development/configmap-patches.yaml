@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: atlas-core-config
+data:
+  ATLAS_LOG_LEVEL: "DEBUG"
+  # Use host Ollama instead of embedded for development
+  USE_EMBEDDED_OLLAMA: "false"
+  # Point to the host service for Ollama in Kind cluster
+  OLLAMA_URL: "http://ollama-host-service:11434"

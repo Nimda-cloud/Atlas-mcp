@@ -1,0 +1,38 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: atlas-mcp
+
+resources:
+- namespace.yaml
+- configmaps.yaml
+- secrets.yaml
+- persistentvolumeclaims.yaml
+- atlas-core-deployment.yaml
+- atlas-frontend-deployment.yaml
+- mcp-services-deployments.yaml
+- data-services-deployments.yaml
+- ollama-deployment.yaml
+- ollama-host-service.yaml
+- services.yaml
+- hpa.yaml
+- poddisruptionbudgets.yaml
+- networkpolicies.yaml
+
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/part-of: atlas-autonomous-system
+    app.kubernetes.io/managed-by: kustomize
+
+images:
+- name: atlas-mcp/atlas-core
+  newTag: latest
+- name: atlas-mcp/atlas-frontend
+  newTag: latest
+- name: atlas-mcp/mcp-automation
+  newTag: latest
+- name: atlas-mcp/mcp-automator
+  newTag: latest
+- name: atlas-mcp/mcp-tts
+  newTag: latest
